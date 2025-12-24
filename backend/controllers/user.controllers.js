@@ -1,0 +1,49 @@
+import User from "../models/user.model.js";
+export const getCurrentUser= async (req , res)=>{
+    try{
+        const userId= req.userId
+        const user=await UserActivation.findById(userId).select("-password")
+        if(!user){
+            return res.status(400).json({message:"user not found"})
+        }
+        return res.status(200).json(user)
+    }
+    catch(error){
+         res.status(400).json({message:"get Current User error "})
+
+    }
+}
+
+
+export const updateAssistant=async (req ,res)=>{
+    try {
+        const {assistantName,imageUrl} = req.body
+        let assistantImage;
+        if(req.file){
+            assistantImage=await uploadOnCloudinary(req.file.path)
+        }
+        else {
+            assistantImage = imageUrl
+        }
+        const user= await User.findByIdAndUpdate(req .userId,{
+            assistantName,assistantImage 
+        },{new:true}).select("-password")
+        return res.status(200).json(user)
+        
+    } catch (error) {
+         res.status(400).json({message:"updateAssistant User error "})
+
+        
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
